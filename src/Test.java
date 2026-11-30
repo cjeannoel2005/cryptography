@@ -1,7 +1,7 @@
 import java.util.Arrays;
 
 /** Simple self-contained tests (no JUnit needed). Run: java TestQ1Q3 */
-public class TestQ1Q3 {
+public class Test {
     static int passed = 0, failed = 0;
 
     static void check(String name, boolean ok) {

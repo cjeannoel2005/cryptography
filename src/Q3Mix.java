@@ -24,7 +24,7 @@ public class Q3Mix{
             for (int r = 0; r < 4; r++) {
                 int v = 0;
                 for (int k = 0; k < 4; k++)
-                    v ^= AesCommon.polyMul(m[r][k], s[k][c]);   // GF multiply, XOR = add
+                    v ^= Aes.polyMul(m[r][k], s[k][c]);   // GF multiply, XOR = add
                 out[r][c] = v;
             }
         }

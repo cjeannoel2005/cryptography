@@ -8,7 +8,7 @@ import java.util.function.IntUnaryOperator;
  *   2) S-Box         = affine transform of every inverse
  *   3) Inverse S-Box = inverse affine transform, then inverse again
  */
-public class Q1SBox {
+public class Q1SBox{
 
     private static int bit(int x, int i) { return (x >> i) & 1; }
 
