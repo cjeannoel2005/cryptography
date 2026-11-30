@@ -1,9 +1,4 @@
-/**
- * Q2ShiftRows.java -- Q-2: ShiftRows and inverse ShiftRows.
- * State is s[row][col].
- *   encryption: row r rotates LEFT  by r positions (row 0 unchanged)
- *   decryption: row r rotates RIGHT by r positions
- */
+
 public class Q2Shift {
 
     public static int[][] shiftRows(int[][] s, boolean inverse) {
