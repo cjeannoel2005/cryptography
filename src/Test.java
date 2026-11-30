@@ -3,7 +3,7 @@ import java.util.Arrays;
 
 public class Test {
     static int passed = 0, failed = 0;   // counts of passed, failed checks
-
+ 
     // Prints PASS or FAIL for one check
     static void check(String name, boolean ok) {
         if (ok) { passed++; System.out.println("PASS  " + name); }
