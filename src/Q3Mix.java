@@ -1,8 +1,4 @@
-/**
- * Q3MixColumns.java -- Q-3: MixColumns and inverse MixColumns (sec 6.3).
- * Each column is multiplied by a fixed 4x4 matrix in GF(2^8):
- *   new[r][c] = XOR over k of ( M[r][k] * s[k][c] )
- */
+
 public class Q3Mix{
 
     static final int[][] MIX = {
