@@ -1,19 +1,10 @@
 import java.util.function.IntUnaryOperator;
 
-/**
- * Q1SBox.java -- Q-1: AES S-Box and Inverse S-Box (Stallings sec 6.3, Fig 6.6).
- *
- * Three 16x16 tables, built in this order:
- *   1) table of multiplicative inverses (via xGCD)
- *   2) S-Box         = affine transform of every inverse
- *   3) Inverse S-Box = inverse affine transform, then inverse again
- */
+
 public class Q1SBox{
 
     private static int bit(int x, int i) { return (x >> i) & 1; }
 
-    // Forward affine transform (the matrix of Fig 6.6):
-    //   b'_i = b_i ^ b_(i+4) ^ b_(i+5) ^ b_(i+6) ^ b_(i+7) ^ c_i,  c = {63}
     public static int affine(int b) {
         int out = 0;
         for (int i = 0; i < 8; i++) {
@@ -24,8 +15,7 @@ public class Q1SBox{
         return out;
     }
 
-    // Inverse affine transform:
-    //   b'_i = b_(i+2) ^ b_(i+5) ^ b_(i+7) ^ d_i,  d = {05}
+   
     public static int invAffine(int b) {
         int out = 0;
         for (int i = 0; i < 8; i++) {
@@ -36,7 +26,7 @@ public class Q1SBox{
         return out;
     }
 
-    // Build a 16x16 array: row = high nibble, column = low nibble.
+    // Build a 16x16 array
     private static int[][] table(IntUnaryOperator f) {
         int[][] t = new int[16][16];
         for (int r = 0; r < 16; r++)
@@ -65,7 +55,7 @@ public class Q1SBox{
     public static final int[][] SBOX = generateSBox();
     public static final int[][] INV_SBOX = generateInvSBox();
 
-    // Look up one byte (used later by Q5).
+    // Look up one byte 
     public static int subByte(int b, boolean inverse) {
         int[][] t = inverse ? INV_SBOX : SBOX;
         return t[(b >> 4) & 15][b & 15];
