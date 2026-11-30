@@ -1,7 +1,7 @@
 import java.util.Arrays;
 
 
-public class TestQ1Q3 {
+public class Test {
     static int passed = 0, failed = 0;   // counts of passed, failed checks
 
     // Prints PASS or FAIL for one check
@@ -152,4 +152,4 @@ public class TestQ1Q3 {
         System.out.println("\n" + passed + " passed, " + failed + " failed");
         if (failed > 0) System.exit(1);
     }
-}}
+}
