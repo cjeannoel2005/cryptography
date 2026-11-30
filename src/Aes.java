@@ -1,21 +1,14 @@
-/**
- * AesCommon.java -- support functions shared by Q1-Q3.
- * All arithmetic is in GF(2^8) with m(x) = x^8 + x^4 + x^3 + x + 1 = 0x11B.
- * A byte is a polynomial: bit i is the coefficient of x^i.
- */
+
 public class Aes {
 
     public static final int M_AES = 0x11B;
 
-    // Support function 1: degree of a polynomial (-1 if A(x) = 0).
-    // e.g. 0x15 = x^4 + x^2 + 1 -> 4
+    
     public static int degree(int a) {
         return 31 - Integer.numberOfLeadingZeros(a);   // a = 0 gives -1
     }
 
-    // Support function 2: polynomial multiplication modulo m(x).
-    // Shift-and-add: for every 1-bit of b, XOR in the current copy of a.
-    // After each doubling of a, reduce by m if the degree got too big.
+   
     public static int polyMul(int a, int b, int m) {
         int dm = degree(m);
         int result = 0;
@@ -36,12 +29,11 @@ public class Aes {
         while (degree(a) >= degree(b)) {
             int shift = degree(a) - degree(b);
             q ^= 1 << shift;                   // add x^shift to quotient
-            a ^= b << shift;                   // subtract (= XOR) b * x^shift
+            a ^= b << shift;                   
         }
         return new int[] { q, a };
     }
 
-    // Carry-less multiply, no reduction (used inside xGCD).
     public static int polyMulPlain(int a, int b) {
         int r = 0;
         while (b != 0) {
@@ -52,8 +44,7 @@ public class Aes {
         return r;
     }
 
-    // Support function 3: Extended Euclidean algorithm xGCD(A(x), m(x)).
-    // Returns {gcd, t} with t*a = gcd (mod m). When gcd = 1, t is the inverse.
+    
     public static int[] xgcd(int a, int m) {
         int r0 = m, r1 = a;
         int t0 = 0, t1 = 1;
