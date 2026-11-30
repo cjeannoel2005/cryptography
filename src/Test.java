@@ -1,6 +1,5 @@
 import java.util.Arrays;
 
-/** Simple self-contained tests (no JUnit needed). Run: java TestQ1Q3 */
 public class Test {
     static int passed = 0, failed = 0;
 
@@ -16,7 +15,6 @@ public class Test {
     }
 
     public static void main(String[] args) {
-        // ---- support functions
         check("degree(0x15)=4", Aes.degree(0x15) == 4);
         check("degree(1)=0",    Aes.degree(1) == 0);
         check("degree(0)=-1",   Aes.degree(0) == -1);
@@ -29,7 +27,7 @@ public class Test {
             if (Aes.polyMul(a, Aes.polyInverse(a)) != 1) allInv = false;
         check("a * inverse(a) = 1 for all a=1..255", allInv);
 
-        // ---- Q1
+        //  Q1
         int[][] S = Q1SBox.SBOX, I = Q1SBox.INV_SBOX;
         check("S[0][0]=63", S[0][0] == 0x63);
         check("S[5][3]=ED", S[5][3] == 0xED);
@@ -52,7 +50,7 @@ public class Test {
         check("InvS(S(x)) = x and S(InvS(x)) = x for all x", round);
         check("S-Box is a permutation of 0..255", perm);
 
-        // ---- Q2 (FIPS-197 Appendix B, round 1)
+        //  Q2 (FIPS-197 Appendix B, round 1)
         int[][] before = { {0xd4,0xe0,0xb8,0x1e}, {0x27,0xbf,0xb4,0x41},
                 {0x11,0x98,0x5d,0x52}, {0xae,0xf1,0xe5,0x30} };
         int[][] after  = { {0xd4,0xe0,0xb8,0x1e}, {0xbf,0xb4,0x41,0x27},
@@ -60,7 +58,7 @@ public class Test {
         check("ShiftRows FIPS-197 round 1", Arrays.deepEquals(Q2Shift.shiftRows(before, false), after));
         check("Inverse ShiftRows recovers input", Arrays.deepEquals(Q2Shift.shiftRows(after, true), before));
 
-        // ---- Q3
+        // Q3
         int[][][] vec = {
                 {{0xdb,0x13,0x53,0x45},{0x8e,0x4d,0xa1,0xbc}},
                 {{0xf2,0x0a,0x22,0x5c},{0x9f,0xdc,0x58,0x9d}},
